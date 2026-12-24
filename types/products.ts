@@ -29,6 +29,7 @@ export interface Product {
     special_price?: number;
     photoUrl: string;
     typeId: number;
+    taxExempt?: boolean | number;
     quantity: number;
     // When true, `quantity` is a shared pool for the whole type (e.g. pizza/wings);
     // all variants of the type draw from it. Set by the backend (applyTypeStock).

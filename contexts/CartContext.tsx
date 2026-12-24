@@ -253,6 +253,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
     // Check if an item should be taxed (Bread items are tax-exempt)
     const shouldBeTaxed = (item: CartItem): boolean => {
+        // Per-product exemption (bread items that live under the Special type).
+        if (item.product && (item.product as { taxExempt?: boolean | number }).taxExempt) return false;
         const breadType = productTypes.find(type => type.name === 'Bread');
         return breadType ? item.typeId !== breadType.id : true; // Default to taxable if types not loaded
     };
